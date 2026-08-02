@@ -5,81 +5,308 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CoolDude Chat</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #1e1f22; color: #dbdee1; height: 100vh; display: flex; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #1e1f22; color: #dbdee1; height: 100vh; overflow: hidden; }
 
-    /* Layout Containers */
-    .sidebar-left { width: 200px; background-color: #2b2d31; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
-    .chat-main { flex: 1; background-color: #313338; display: flex; flex-direction: column; }
-    .sidebar-right { width: 240px; background-color: #2b2d31; padding: 15px; display: flex; flex-direction: column; gap: 15px; }
+    /* ==========================================
+       1. LOGIN SCREEN STYLES
+       ========================================== */
+    .login-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background-color: #1e1f22;
+    }
 
-    /* Headers & Text */
-    h2, h3 { color: #f2f3f5; font-size: 16px; margin-bottom: 5px; }
+    .login-box {
+      background-color: #2b2d31;
+      padding: 32px;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
 
-    /* Chat Area */
-    .messages-container { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-    .message { background-color: #383a40; padding: 10px 14px; border-radius: 8px; max-width: 80%; }
-    .message .username { font-weight: bold; color: #5865f2; margin-bottom: 4px; font-size: 14px; }
+    .login-box h1 {
+      color: #7289da;
+      margin-bottom: 8px;
+      font-size: 28px;
+    }
 
-    .input-area { padding: 15px; background-color: #313338; }
-    .input-area input { width: 100%; padding: 12px; border-radius: 8px; border: none; background-color: #383a40; color: #fff; outline: none; }
+    .login-box p {
+      color: #949ba4;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
 
-    /* Search & User List */
-    .search-box { width: 100%; padding: 8px 12px; border-radius: 4px; border: none; background-color: #1e1f22; color: #fff; outline: none; }
-    .user-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-    .user-item { padding: 8px; border-radius: 4px; background-color: #35373c; display: flex; align-items: center; justify-content: space-between; }
-    .status-online { width: 10px; height: 10px; background-color: #23a55a; border-radius: 50%; }
+    .input-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: bold;
+      color: #b5bac1;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 4px;
+      border: none;
+      background-color: #1e1f22;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      background-color: #5865f2;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-submit:hover {
+      background-color: #4752c4;
+    }
+
+    /* ==========================================
+       2. MAIN APP STYLES (Hidden by default)
+       ========================================== */
+    .app-container {
+      display: none; /* Shows after logging in */
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Left Sidebar: Servers */
+    .server-sidebar { 
+      width: 72px; 
+      background-color: #1e1f22; 
+      padding: 12px 0; 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      gap: 8px; 
+      border-right: 1px solid #2b2d31; 
+    }
+
+    .server-icon { 
+      width: 48px; 
+      height: 48px; 
+      background-color: #313338; 
+      border-radius: 50%; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      cursor: pointer; 
+      color: #fff; 
+      font-weight: bold; 
+      transition: border-radius 0.2s, background-color 0.2s; 
+    }
+
+    .server-icon:hover { 
+      border-radius: 16px; 
+      background-color: #5865f2; 
+    }
+
+    .add-server-btn { 
+      background-color: #23a55a; 
+      color: white; 
+      font-size: 20px; 
+    }
+
+    /* Main Chat Workspace */
+    .chat-container { 
+      flex: 1; 
+      display: flex; 
+      flex-direction: column; 
+      background-color: #313338; 
+    }
+
+    .chat-header { 
+      height: 48px; 
+      padding: 0 16px; 
+      border-bottom: 1px solid #2b2d31; 
+      display: flex; 
+      justify-content: space-between;
+      align-items: center; 
+      font-weight: bold; 
+      color: #fff; 
+    }
+
+    .user-badge {
+      font-size: 13px;
+      color: #23a55a;
+      background-color: #2b2d31;
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+
+    .messages-area { 
+      flex: 1; 
+      padding: 16px; 
+      overflow-y: auto; 
+      display: flex; 
+      flex-direction: column; 
+      gap: 12px; 
+    }
+
+    .message {
+      background-color: #2b2d31;
+      padding: 10px 14px;
+      border-radius: 6px;
+      max-width: 70%;
+    }
+
+    .message .author {
+      font-size: 12px;
+      font-weight: bold;
+      color: #5865f2;
+      margin-bottom: 4px;
+    }
+
+    .input-area { 
+      padding: 16px; 
+      background-color: #313338; 
+    }
+
+    .input-area input { 
+      width: 100%; 
+      padding: 12px; 
+      border-radius: 8px; 
+      border: none; 
+      background-color: #383a40; 
+      color: #fff; 
+      outline: none; 
+    }
   </style>
 </head>
 <body>
 
-  <div class="sidebar-left">
-    <h2>CoolDude</h2>
-    <hr style="border-color: #3f4147;">
-    <h3>Channels</h3>
-    <div># general</div>
-    <div># random</div>
+  <div class="login-container" id="login-screen">
+    <div class="login-box">
+      <h1>CoolDude</h1>
+      <p>Welcome back! Enter your details to start chatting.</p>
+      
+      <form id="login-form">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username-input" placeholder="e.g. CoolGuy123" required>
+        </div>
+        
+        <button type="submit" class="btn-submit">Log In</button>
+      </form>
+    </div>
   </div>
 
-  <div class="chat-main">
-    <div class="messages-container" id="messages">
-      <div class="message">
-        <div class="username">Alex</div>
-        <div>Welcome to CoolDude!</div>
+  <div class="app-container" id="app-screen">
+    <div class="server-sidebar" id="server-bar">
+      <div class="server-icon add-server-btn" id="add-server" title="Create Space">+</div>
+    </div>
+
+    <div class="chat-container">
+      <div class="chat-header">
+        <span id="current-server-title">Select or create a server to start chatting</span>
+        <span class="user-badge" id="logged-in-user">Logged in as: -</span>
+      </div>
+      
+      <div class="messages-area" id="messages">
+        </div>
+
+      <div class="input-area">
+        <input type="text" id="message-input" placeholder="Select a server first..." disabled>
       </div>
     </div>
-    <div class="input-area">
-      <input type="text" placeholder="Message #general...">
-    </div>
-  </div>
-
-  <div class="sidebar-right">
-    <h3>Members</h3>
-    <input type="text" id="user-search" class="search-box" placeholder="Search users...">
-    
-    <ul class="user-list" id="user-list">
-      <li class="user-item"><span>Alex</span><span class="status-online"></span></li>
-      <li class="user-item"><span>Sam</span><span class="status-online"></span></li>
-      <li class="user-item"><span>Jordan</span><span class="status-online"></span></li>
-      <li class="user-item"><span>Taylor</span><span class="status-online"></span></li>
-    </ul>
   </div>
 
   <script>
-    const searchInput = document.getElementById('user-search');
-    const userList = document.getElementById('user-list');
-    const users = userList.getElementsByTagName('li');
+    // Elements
+    const loginScreen = document.getElementById('login-screen');
+    const appScreen = document.getElementById('app-screen');
+    const loginForm = document.getElementById('login-form');
+    const usernameInput = document.getElementById('username-input');
+    const loggedInUserBadge = document.getElementById('logged-in-user');
 
-    searchInput.addEventListener('keyup', function() {
-      const filter = searchInput.value.toLowerCase();
+    const serverBar = document.getElementById('server-bar');
+    const addServerBtn = document.getElementById('add-server');
+    const titleHeader = document.getElementById('current-server-title');
+    const messageInput = document.getElementById('message-input');
+    const messagesArea = document.getElementById('messages');
+
+    let currentUser = "";
+    let activeServer = "";
+
+    // 1. Handle Login
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      currentUser = usernameInput.value.trim();
+
+      if (currentUser !== "") {
+        // Hide login, show main app
+        loginScreen.style.display = 'none';
+        appScreen.style.display = 'flex';
+        
+        // Display current user badge
+        loggedInUserBadge.textContent = `Logged in as: ${currentUser}`;
+      }
+    });
+
+    // 2. Handle Creating Servers
+    addServerBtn.addEventListener('click', () => {
+      const serverName = prompt("Enter a name for your new server:");
       
-      for (let i = 0; i < users.length; i++) {
-        const username = users[i].getElementsByTagName('span')[0].textContent;
-        if (username.toLowerCase().includes(filter)) {
-          users[i].style.display = "flex";
-        } else {
-          users[i].style.display = "none";
-        }
+      if (serverName && serverName.trim() !== "") {
+        const cleanName = serverName.trim();
+        const newServerIcon = document.createElement('div');
+        newServerIcon.className = 'server-icon';
+        newServerIcon.textContent = cleanName.charAt(0).toUpperCase();
+        newServerIcon.title = cleanName;
+
+        // Switch to newly created server
+        newServerIcon.addEventListener('click', () => {
+          activeServer = cleanName;
+          titleHeader.textContent = `Server: ${cleanName}`;
+          messageInput.disabled = false;
+          messageInput.placeholder = `Message ${cleanName} as ${currentUser}...`;
+          messagesArea.innerHTML = `<div style="color: #949ba4;">Welcome to the start of the ${cleanName} server!</div>`;
+        });
+
+        // Add to server bar before '+' button
+        serverBar.insertBefore(newServerIcon, addServerBtn);
+      }
+    });
+
+    // 3. Handle Sending Messages
+    messageInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' && messageInput.value.trim() !== "") {
+        const text = messageInput.value.trim();
+        
+        // Create message bubble
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'message';
+        msgDiv.innerHTML = `
+          <div class="author">${currentUser}</div>
+          <div>${text}</div>
+        `;
+
+        messagesArea.appendChild(msgDiv);
+        messageInput.value = ""; // Clear input
+        messagesArea.scrollTop = messagesArea.scrollHeight; // Auto-scroll to bottom
       }
     });
   </script>
