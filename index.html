@@ -1,279 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cool Dude - Login</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoolDude Chat</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #1e1f22; color: #dbdee1; height: 100vh; display: flex; }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+    /* Layout Containers */
+    .sidebar-left { width: 200px; background-color: #2b2d31; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+    .chat-main { flex: 1; background-color: #313338; display: flex; flex-direction: column; }
+    .sidebar-right { width: 240px; background-color: #2b2d31; padding: 15px; display: flex; flex-direction: column; gap: 15px; }
 
-        .auth-box {
-            background: #36393f;
-            border-radius: 8px;
-            padding: 40px;
-            width: 100%;
-            max-width: 420px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
-        }
+    /* Headers & Text */
+    h2, h3 { color: #f2f3f5; font-size: 16px; margin-bottom: 5px; }
 
-        .logo {
-            text-align: center;
-            margin-bottom: 30px;
-        }
+    /* Chat Area */
+    .messages-container { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .message { background-color: #383a40; padding: 10px 14px; border-radius: 8px; max-width: 80%; }
+    .message .username { font-weight: bold; color: #5865f2; margin-bottom: 4px; font-size: 14px; }
 
-        .logo h1 {
-            color: #fff;
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
+    .input-area { padding: 15px; background-color: #313338; }
+    .input-area input { width: 100%; padding: 12px; border-radius: 8px; border: none; background-color: #383a40; color: #fff; outline: none; }
 
-        .logo p {
-            color: #b9bbbe;
-            font-size: 14px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            color: #b9bbbe;
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
-
-        input[type="text"],
-        input[type="email"],
-        input[type="password"] {
-            width: 100%;
-            padding: 10px 12px;
-            background: #40444b;
-            border: 1px solid #202225;
-            border-radius: 4px;
-            color: #fff;
-            font-size: 14px;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
-        }
-
-        .btn {
-            width: 100%;
-            padding: 10px;
-            background: #667eea;
-            color: #fff;
-            border: none;
-            border-radius: 4px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-
-        .btn:hover {
-            background: #5568d3;
-        }
-
-        .error {
-            background: #f04747;
-            color: #fff;
-            padding: 10px;
-            border-radius: 4px;
-            margin-bottom: 15px;
-            display: none;
-            font-size: 13px;
-        }
-
-        .error.show {
-            display: block;
-        }
-
-        .switch-link {
-            text-align: center;
-            color: #b9bbbe;
-            margin-top: 15px;
-            font-size: 14px;
-        }
-
-        .switch-link a {
-            color: #00b0f4;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .auth-form {
-            display: none;
-        }
-
-        .auth-form.active {
-            display: block;
-        }
-    </style>
+    /* Search & User List */
+    .search-box { width: 100%; padding: 8px 12px; border-radius: 4px; border: none; background-color: #1e1f22; color: #fff; outline: none; }
+    .user-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .user-item { padding: 8px; border-radius: 4px; background-color: #35373c; display: flex; align-items: center; justify-content: space-between; }
+    .status-online { width: 10px; height: 10px; background-color: #23a55a; border-radius: 50%; }
+  </style>
 </head>
 <body>
-    <div class="auth-box">
-        <div class="logo">
-            <h1>😎 Cool Dude</h1>
-            <p>Chat. Hang out. Stay awesome.</p>
-        </div>
 
-        <!-- LOGIN FORM -->
-        <form class="auth-form active" id="loginForm">
-            <h2 style="color: #fff; margin-bottom: 20px;">Login</h2>
-            <div class="error" id="loginError"></div>
+  <div class="sidebar-left">
+    <h2>CoolDude</h2>
+    <hr style="border-color: #3f4147;">
+    <h3>Channels</h3>
+    <div># general</div>
+    <div># random</div>
+  </div>
 
-            <div class="form-group">
-                <label>Username</label>
-                <input type="text" id="loginUsername" required>
-            </div>
-
-            <div class="form-group">
-                <label>Password</label>
-                <input type="password" id="loginPassword" required>
-            </div>
-
-            <button type="button" class="btn" onclick="handleLogin()">Sign In</button>
-
-            <div class="switch-link">
-                No account? <a onclick="switchToSignup()">Create one</a>
-            </div>
-        </form>
-
-        <!-- SIGNUP FORM -->
-        <form class="auth-form" id="signupForm">
-            <h2 style="color: #fff; margin-bottom: 20px;">Create Account</h2>
-            <div class="error" id="signupError"></div>
-
-            <div class="form-group">
-                <label>Username</label>
-                <input type="text" id="signupUsername" required>
-            </div>
-
-            <div class="form-group">
-                <label>Email</label>
-                <input type="email" id="signupEmail" required>
-            </div>
-
-            <div class="form-group">
-                <label>Password</label>
-                <input type="password" id="signupPassword" required>
-            </div>
-
-            <div class="form-group">
-                <label>Confirm Password</label>
-                <input type="password" id="signupConfirm" required>
-            </div>
-
-            <button type="button" class="btn" onclick="handleSignup()">Create Account</button>
-
-            <div class="switch-link">
-                Have account? <a onclick="switchToLogin()">Sign in</a>
-            </div>
-        </form>
+  <div class="chat-main">
+    <div class="messages-container" id="messages">
+      <div class="message">
+        <div class="username">Alex</div>
+        <div>Welcome to CoolDude!</div>
+      </div>
     </div>
+    <div class="input-area">
+      <input type="text" placeholder="Message #general...">
+    </div>
+  </div>
 
-    <script>
-        // Default users
-        let users = JSON.parse(localStorage.getItem('coolDudeUsers')) || [
-            { id: 1, username: 'Alex', password: 'pass123', email: 'alex@cool.com' },
-            { id: 2, username: 'Jordan', password: 'pass123', email: 'jordan@cool.com' },
-            { id: 3, username: 'Sam', password: 'pass123', email: 'sam@cool.com' }
-        ];
+  <div class="sidebar-right">
+    <h3>Members</h3>
+    <input type="text" id="user-search" class="search-box" placeholder="Search users...">
+    
+    <ul class="user-list" id="user-list">
+      <li class="user-item"><span>Alex</span><span class="status-online"></span></li>
+      <li class="user-item"><span>Sam</span><span class="status-online"></span></li>
+      <li class="user-item"><span>Jordan</span><span class="status-online"></span></li>
+      <li class="user-item"><span>Taylor</span><span class="status-online"></span></li>
+    </ul>
+  </div>
 
-        function handleLogin() {
-            const username = document.getElementById('loginUsername').value.trim();
-            const password = document.getElementById('loginPassword').value;
-            const error = document.getElementById('loginError');
+  <script>
+    const searchInput = document.getElementById('user-search');
+    const userList = document.getElementById('user-list');
+    const users = userList.getElementsByTagName('li');
 
-            error.classList.remove('show');
-
-            const user = users.find(u => u.username === username && u.password === password);
-            if (!user) {
-                error.textContent = 'Invalid username or password';
-                error.classList.add('show');
-                return;
-            }
-
-            localStorage.setItem('currentUser', JSON.stringify(user));
-            alert('Login successful! ' + user.username);
+    searchInput.addEventListener('keyup', function() {
+      const filter = searchInput.value.toLowerCase();
+      
+      for (let i = 0; i < users.length; i++) {
+        const username = users[i].getElementsByTagName('span')[0].textContent;
+        if (username.toLowerCase().includes(filter)) {
+          users[i].style.display = "flex";
+        } else {
+          users[i].style.display = "none";
         }
+      }
+    });
+  </script>
 
-        function handleSignup() {
-            const username = document.getElementById('signupUsername').value.trim();
-            const email = document.getElementById('signupEmail').value.trim();
-            const password = document.getElementById('signupPassword').value;
-            const confirm = document.getElementById('signupConfirm').value;
-            const error = document.getElementById('signupError');
-
-            error.classList.remove('show');
-
-            if (!username || !email || !password) {
-                error.textContent = 'All fields required';
-                error.classList.add('show');
-                return;
-            }
-
-            if (password.length < 6) {
-                error.textContent = 'Password must be 6+ characters';
-                error.classList.add('show');
-                return;
-            }
-
-            if (password !== confirm) {
-                error.textContent = 'Passwords do not match';
-                error.classList.add('show');
-                return;
-            }
-
-            if (users.find(u => u.username.toLowerCase() === username.toLowerCase())) {
-                error.textContent = 'Username taken';
-                error.classList.add('show');
-                return;
-            }
-
-            const newUser = {
-                id: Math.max(...users.map(u => u.id), 0) + 1,
-                username: username,
-                email: email,
-                password: password
-            };
-
-            users.push(newUser);
-            localStorage.setItem('coolDudeUsers', JSON.stringify(users));
-            localStorage.setItem('currentUser', JSON.stringify(newUser));
-
-            alert('Account created! Welcome ' + username);
-        }
-
-        function switchToLogin() {
-            document.getElementById('loginForm').classList.add('active');
-            document.getElementById('signupForm').classList.remove('active');
-        }
-
-        function switchToSignup() {
-            document.getElementById('loginForm').classList.remove('active');
-            document.getElementById('signupForm').classList.add('active');
-        }
-    </script>
 </body>
 </html>
